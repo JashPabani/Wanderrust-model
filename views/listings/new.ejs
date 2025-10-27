@@ -1,0 +1,69 @@
+<% layout("/layouts/boilerpage") %>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="auth-card">
+                <h2><i class="fas fa-home me-2"></i>Create New Listing</h2>
+                
+                <form action="/listings" method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Title *</label>
+                        <input type="text" name="listings[title]" class="form-control" id="title" placeholder="Beautiful Beach House" required>
+                        <div class="invalid-feedback">Please provide a title</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description *</label>
+                        <textarea name="listings[description]" class="form-control" id="description" rows="4" placeholder="Describe your place..." required></textarea>
+                        <div class="invalid-feedback">Please provide a description</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="image" class="form-label">Upload Image *</label>
+                        <div class="upload-container" id="uploadContainer">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <p>Click to upload or drag and drop</p>
+                            <p class="text-muted small">PNG, JPG, WEBP (Max 10MB)</p>
+                        </div>
+                        <input type="file" name="image" id="image" class="d-none" accept="image/*" required>
+                        <img id="imagePreview" class="image-preview" style="display: none;">
+                        <div class="invalid-feedback">Please upload an image</div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="price" class="form-label">Price (per night) *</label>
+                            <div class="input-group">
+                                <span class="input-group-text">&#8377;</span>
+                                <input type="number" name="listings[price]" class="form-control" id="price" placeholder="1500" required>
+                            </div>
+                            <div class="invalid-feedback">Please provide a price</div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="country" class="form-label">Country *</label>
+                            <input type="text" name="listings[country]" class="form-control" id="country" placeholder="India" required>
+                            <div class="invalid-feedback">Please provide a country</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="location" class="form-label">Location *</label>
+                        <input type="text" name="listings[location]" class="form-control" id="location" placeholder="Goa, Candolim Beach" required>
+                        <div class="invalid-feedback">Please provide a location</div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus-circle me-2"></i>Create Listing
+                        </button>
+                        <a href="/listings" class="btn btn-outline-primary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

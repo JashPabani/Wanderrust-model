@@ -1,0 +1,128 @@
+<% layout("/layouts/boilerpage") %>
+
+<div class="container my-4">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="listing-image-container">
+                <img src="<%= list.image.url %>" alt="<%= list.title %>" class="show-img">
+            </div>
+            
+            <div class="listing-details">
+                <h1 class="mb-3"><%= list.title %></h1>
+                
+                <div class="listing-host">
+                    <div class="host-avatar">
+                        <%= list.owner.username.charAt(0).toUpperCase() %>
+                    </div>
+                    <div>
+                        <strong>Hosted by <%= list.owner.username %></strong>
+                        <div class="text-muted small">Member since <%= new Date(list.createdAt).getFullYear() %></div>
+                    </div>
+                </div>
+                
+                <div class="listing-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt info-icon"></i>
+                        <span><%= list.location %>, <%= list.country %></span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-money-bill-wave info-icon"></i>
+                        <span><strong>&#8377; <%= list.price.toLocaleString("en-IN") %></strong> per night</span>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <div class="description">
+                    <h4><i class="fas fa-info-circle me-2"></i>About this place</h4>
+                    <p><%= list.description %></p>
+                </div>
+                
+                <% if (currUser && currUser._id.equals(list.owner._id)) { %>
+                    <hr>
+                    <div class="d-flex gap-2">
+                        <a href="/listings/<%= list._id %>/edit" class="btn btn-primary">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                        <form method="POST" action="/listings/<%= list._id %>?_method=DELETE" class="d-inline">
+                            <button type="submit" class="btn btn-danger">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </form>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <% if (currUser) { %>
+                <div class="reviews-section mb-4">
+                    <h4><i class="fas fa-star me-2"></i>Leave a Review</h4>
+                    <form action="/listings/<%= list._id %>/reviews" method="POST" class="needs-validation" novalidate>
+                        <div class="mb-3">
+                            <label class="form-label">Rating</label>
+                            <div class="star-rating" id="starRating">
+                                <i class="fas fa-star star" data-rating="1"></i>
+                                <i class="fas fa-star star" data-rating="2"></i>
+                                <i class="fas fa-star star" data-rating="3"></i>
+                                <i class="fas fa-star star" data-rating="4"></i>
+                                <i class="fas fa-star star" data-rating="5"></i>
+                            </div>
+                            <input type="range" class="form-range d-none" min="1" max="5" value="5" name="review[rating]" id="rating">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="comment" class="form-label">Comment</label>
+                            <textarea class="form-control" name="review[comment]" id="comment" rows="3" required></textarea>
+                            <div class="invalid-feedback">Please write a comment</div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-success w-100">
+                            <i class="fas fa-paper-plane me-2"></i>Submit Review
+                        </button>
+                    </form>
+                </div>
+            <% } %>
+            
+            <div class="reviews-section">
+                <h4><i class="fas fa-comments me-2"></i>Reviews (<%= list.reviews.length %>)</h4>
+                
+                <% if (list.reviews.length === 0) { %>
+                    <p class="text-muted">No reviews yet. Be the first to review!</p>
+                <% } else { %>
+                    <% for (let review of list.reviews) { %>
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div>
+                                    <div class="review-author">
+                                        <i class="fas fa-user-circle me-1"></i>
+                                        <%= review.author.username %>
+                                    </div>
+                                    <div class="review-rating">
+                                        <% for (let i = 0; i < review.rating; i++) { %>
+                                            <i class="fas fa-star"></i>
+                                        <% } %>
+                                        <% for (let i = review.rating; i < 5; i++) { %>
+                                            <i class="far fa-star"></i>
+                                        <% } %>
+                                    </div>
+                                </div>
+                                <% if (currUser && currUser._id.equals(review.author._id)) { %>
+                                    <form method="POST" action="/listings/<%= list._id %>/reviews/<%= review._id %>?_method=DELETE">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                <% } %>
+                            </div>
+                            <p class="mb-1"><%= review.comment %></p>
+                            <div class="review-date">
+                                <%= new Date(review.createdAt).toLocaleDateString() %>
+                            </div>
+                        </div>
+                    <% } %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
